@@ -1,0 +1,77 @@
+{
+  "kit_spec": 1,
+  "service": "benchling",
+  "service_title": "Benchling",
+  "kind": "adapter",
+  "log_level_env": "BENCHLING_LOG_LEVEL",
+  "instructions": "BenchlingAgent reaches your Benchling tenant's REST API v2. BENCHLING_TENANT is the subdomain only. List endpoints page with nextToken; keep ids, versions, authors and timestamps in any report.",
+  "targets": [
+    {
+      "name": "benchling",
+      "title": "Benchling REST API v2 (your tenant)",
+      "base_url": "https://{BENCHLING_TENANT}.benchling.com/api/v2",
+      "host_pattern": "[a-z0-9-]+\\.benchling\\.com",
+      "credential": {
+        "env": "BENCHLING_API_KEY",
+        "scheme": "basic"
+      },
+      "get_routes": [
+        "/**"
+      ],
+      "write_routes": [
+        {
+          "method": "POST",
+          "path": "/entries"
+        },
+        {
+          "method": "PATCH",
+          "path": "/entries/*"
+        },
+        {
+          "method": "POST",
+          "path": "/custom-entities"
+        },
+        {
+          "method": "PATCH",
+          "path": "/custom-entities/*"
+        },
+        {
+          "method": "POST",
+          "path": "/dna-sequences"
+        },
+        {
+          "method": "PATCH",
+          "path": "/dna-sequences/*"
+        },
+        {
+          "method": "POST",
+          "path": "/aa-sequences"
+        },
+        {
+          "method": "PATCH",
+          "path": "/aa-sequences/*"
+        },
+        {
+          "method": "POST",
+          "path": "/folders"
+        },
+        {
+          "method": "PATCH",
+          "path": "/folders/*"
+        },
+        {
+          "method": "POST",
+          "path": "/assay-results"
+        }
+      ],
+      "documentation": "https://benchling.com/api/reference",
+      "examples": [
+        "/projects",
+        "/registry-entities",
+        "/entries"
+      ]
+    }
+  ],
+  "id": "benchlingagent",
+  "display_name": "BenchlingAgent"
+}

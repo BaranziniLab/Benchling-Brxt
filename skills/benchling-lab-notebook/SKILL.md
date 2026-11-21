@@ -1,25 +1,31 @@
 ---
 name: benchling-lab-notebook
-description: Use BenchlingAgent when working with Benchling platform data, API resources, provenance, or reproducibility checks from inside BioRouter.
-license: Apache-2.0
-user-invocable: false
+description: "How to call BenchlingAgent's tools to read Benchling projects, registry records and entries."
 ---
 
-# BenchlingAgent Skill
+# Calling BenchlingAgent
 
-Use this extension to inspect Benchling entities without copying credentials into chat. Mutating requests are blocked unless the user explicitly passes allow_mutation=true.
+This skill says how to call the BenchlingAgent extension's tools. For the method itself, use the BAAM skill `laboratory-automation-planning`.
 
-## Operating rules
+## Tools
 
-- Start with `get_benchlingagent_status` to confirm whether credentials and base URLs are configured.
-- Use `get_benchlingagent_request_plan` before any endpoint that may create, update, launch, upload, or delete a resource.
-- Prefer read-only `GET` requests through `call_benchlingagent_api` while exploring.
-- Do not pass `allow_mutation=true` unless the user has explicitly approved the exact operation, target resource, and expected side effect.
-- Preserve platform IDs, versions, owners/authors, timestamps, and URLs in any report.
-- Never print API tokens, passwords, bearer headers, or session cookies.
+- `benchling_status`: shows which targets are configured, their routes and which settings are present. It never shows a value and makes no network call.
+- `benchling_get`: reads from a target. It sends `GET`, or `POST` on routes declared as reads, and is marked read only, so Biorouter's Smart approval runs it without asking.
+- `benchling_write`: changes data on a declared write route. It is marked destructive, so Biorouter asks you before every call.
 
-## Useful starting endpoints
+## Targets
 
-- `/projects`
-- `/registry-entities`
-- `/entries`
+| Target | Base URL | Credential | Reads | Writes |
+| --- | --- | --- | --- | --- |
+| `benchling` | `https://{BENCHLING_TENANT}.benchling.com/api/v2` | `BENCHLING_API_KEY` (basic) | GET `/**` | POST `/entries`, PATCH `/entries/*`, POST `/custom-entities`, PATCH `/custom-entities/*`, POST `/dna-sequences`, PATCH `/dna-sequences/*`, POST `/aa-sequences`, PATCH `/aa-sequences/*`, POST `/folders`, PATCH `/folders/*`, POST `/assay-results` |
+
+## Rules
+
+- Call `benchling_status` first. It shows which targets are configured and which
+  settings are missing, without showing any value.
+- Pass `path` relative to the target's base URL, for example `/projects`. Put
+  query values in `query`, not in the path.
+- A full URL is accepted only on the target's own host. The extension refuses any
+  other host, so do not try to reach other services through it.
+- Never put a credential in a tool argument. The extension attaches it.
+- `benchling_write` changes data. Use it only for what the person asked for; Biorouter asks them to approve every call.

@@ -1,12 +1,12 @@
 {
   "name": "benchlingagent",
   "display_name": "BenchlingAgent",
-  "description": "Read-only and confirmation-gated MCP access to Benchling projects, registry records, notebook entries, and assay metadata for scientific workflow review.",
-  "version": "0.1.0",
+  "description": "Read Benchling projects, registry records, notebook entries and assay metadata, and make writes that Biorouter asks you to approve. Your key goes only to your own tenant.",
+  "version": "0.2.0",
   "entry_point": "benchlingagent",
   "repository": "https://github.com/BaranziniLab/BenchlingAgent",
   "license": "Apache-2.0",
-  "tools_count": 4,
+  "tools_count": 3,
   "env_vars": [
     {
       "key": "BENCHLING_API_KEY",
@@ -19,7 +19,7 @@
       "key": "BENCHLING_TENANT",
       "required": true,
       "auto_propagate": true,
-      "description": "Benchling tenant subdomain, e.g. mylab for https://mylab.benchling.com",
+      "description": "Benchling tenant subdomain only, for example mylab for https://mylab.benchling.com",
       "secret": false
     },
     {
@@ -34,7 +34,7 @@
   "skills": [
     {
       "name": "benchling-lab-notebook",
-      "description": "Use BenchlingAgent for Benchling platform-aware scientific workflow inspection and guarded API access."
+      "description": "How to call BenchlingAgent's tools to read Benchling projects, registry records and entries."
     }
   ]
 }

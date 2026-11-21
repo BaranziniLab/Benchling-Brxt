@@ -1,4 +1,4 @@
-from benchlingagent.cli import main
+from benchlingagent.server import main
 
 if __name__ == "__main__":
     main()
