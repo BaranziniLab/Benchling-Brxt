@@ -16,7 +16,18 @@
         "scheme": "basic"
       },
       "get_routes": [
-        "/**"
+        "/**",
+        "/entries",
+        "/entries/*",
+        "/custom-entities",
+        "/custom-entities/*",
+        "/dna-sequences",
+        "/dna-sequences/*",
+        "/aa-sequences",
+        "/aa-sequences/*",
+        "/folders",
+        "/folders/*",
+        "/assay-results"
       ],
       "write_routes": [
         {
