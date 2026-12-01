@@ -17,7 +17,7 @@ This skill says how to call the BenchlingAgent extension's tools. For the method
 
 | Target | Base URL | Credential | Reads | Writes |
 | --- | --- | --- | --- | --- |
-| `benchling` | `https://{BENCHLING_TENANT}.benchling.com/api/v2` | `BENCHLING_API_KEY` (basic) | GET `/**` | POST `/entries`, PATCH `/entries/*`, POST `/custom-entities`, PATCH `/custom-entities/*`, POST `/dna-sequences`, PATCH `/dna-sequences/*`, POST `/aa-sequences`, PATCH `/aa-sequences/*`, POST `/folders`, PATCH `/folders/*`, POST `/assay-results` |
+| `benchling` | `https://{BENCHLING_TENANT}.benchling.com/api/v2` | `BENCHLING_API_KEY` (basic) | GET `/**`, GET `/entries`, GET `/entries/*`, GET `/custom-entities`, GET `/custom-entities/*`, GET `/dna-sequences`, GET `/dna-sequences/*`, GET `/aa-sequences`, GET `/aa-sequences/*`, GET `/folders`, GET `/folders/*`, GET `/assay-results` | POST `/entries`, PATCH `/entries/*`, POST `/custom-entities`, PATCH `/custom-entities/*`, POST `/dna-sequences`, PATCH `/dna-sequences/*`, POST `/aa-sequences`, PATCH `/aa-sequences/*`, POST `/folders`, PATCH `/folders/*`, POST `/assay-results` |
 
 ## Rules
 

@@ -2,7 +2,7 @@
   "name": "benchlingagent",
   "display_name": "BenchlingAgent",
   "description": "Read Benchling projects, registry records, notebook entries and assay metadata, and make writes that Biorouter asks you to approve. Your key goes only to your own tenant.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "entry_point": "benchlingagent",
   "repository": "https://github.com/BaranziniLab/BenchlingAgent",
   "license": "Apache-2.0",
@@ -36,5 +36,10 @@
       "name": "benchling-lab-notebook",
       "description": "How to call BenchlingAgent's tools to read Benchling projects, registry records and entries."
     }
-  ]
+  ],
+  "credits": {
+    "origin": "in-house",
+    "line": "Made by the Baranzini Lab (Wanjun Gu, UCSF).",
+    "curated_by": "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
+  }
 }
