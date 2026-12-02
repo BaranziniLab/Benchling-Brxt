@@ -1,8 +1,10 @@
-# BenchlingAgent
+# Benchling
+
+A Biorouter extension for Benchling.
 
 Read Benchling projects, registry records, notebook entries and assay metadata, and make writes that Biorouter asks you to approve. Your key goes only to your own tenant.
 
-Current version: **0.2.1**
+Current version: **0.2.2**
 
 This is a Biorouter extension (a `.brxt` bundle) built on the BRXT adapter kit
 1.1.0. Install it from BAAM in Biorouter, or from a file:

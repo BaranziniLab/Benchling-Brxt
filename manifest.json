@@ -2,7 +2,7 @@
   "name": "benchlingagent",
   "display_name": "BenchlingAgent",
   "description": "Read Benchling projects, registry records, notebook entries and assay metadata, and make writes that Biorouter asks you to approve. Your key goes only to your own tenant.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "entry_point": "benchlingagent",
   "repository": "https://github.com/BaranziniLab/BenchlingAgent",
   "license": "Apache-2.0",
