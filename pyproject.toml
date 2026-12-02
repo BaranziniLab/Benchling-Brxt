@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "benchlingagent"
-version = "0.2.1"
+version = "0.2.2"
 description = "Read Benchling projects, registry records, notebook entries and assay metadata, and make writes that Biorouter asks you to approve. Your key goes only to your own tenant."
 readme = "README.md"
 license = {text = "Apache-2.0"}
